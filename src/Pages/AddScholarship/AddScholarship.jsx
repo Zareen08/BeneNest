@@ -12,79 +12,228 @@ const AddScholarship = () => {
     const formData = new FormData(form);
     const scholarship = Object.fromEntries(formData.entries());
 
-    fetch('', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify(scholarship),
-    })
-      .then(res => res.json())
-      .then(data => {
-        if (data.insertedId) {
-          toast.success("Scholarship posted successfully!", { position: "top-right", theme: "colored" });
-          form.reset();
-        }
-      })
-      .catch(() => {
-        toast.error("Failed to post scholarship.", { position: "top-right", theme: "colored" });
+    try {
+      const response = await fetch('', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify(scholarship),
       });
+      
+      const data = await response.json();
+      
+      if (data.insertedId) {
+        toast.success("Scholarship posted successfully!", { 
+          position: "top-center",
+          theme: "colored",
+          autoClose: 3000,
+        });
+        form.reset();
+      }
+    } catch (error) {
+      toast.error("Failed to post scholarship. Please try again.", { 
+        position: "top-center",
+        theme: "colored",
+        autoClose: 4000,
+      });
+    }
   };
 
   return (
-    <div className="max-w-4xl mx-auto bg-white shadow-md rounded-xl p-6 mt-10 mb-20">
-      <h2 className="text-2xl font-bold text-center mb-6 text-[#254453]">Add a Scholarship</h2>
+    <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden p-0 mt-8 mb-16">
+      <div className="bg-gradient-to-r from-teal-600 to-teal-900 p-6 text-white">
+        <h2 className="text-3xl font-bold text-center">Add New Scholarship Opportunity</h2>
+        <p className="text-center text-blue-100 mt-2">Fill in the details to help students discover this opportunity</p>
+      </div>
 
-      <form onSubmit={handleAddScholarship} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <form onSubmit={handleAddScholarship} className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">Scholarship Name*</label>
+          <input 
+            name="scholarshipName" 
+            type="text" 
+            placeholder="e.g. International Excellence Scholarship" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
 
-        <input name="scholarshipName" type="text" placeholder="Scholarship Name" required className="input input-bordered" />
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">University Name*</label>
+          <input 
+            name="universityName" 
+            type="text" 
+            placeholder="University of Example" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
 
-        <input name="universityName" type="text" placeholder="University Name" required className="input input-bordered" />
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">University Logo URL*</label>
+          <input 
+            name="universityImage" 
+            type="url" 
+            placeholder="https://example.com/logo.png" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
 
-        <input name="universityImage" type="url" placeholder="University Logo URL (hosted via imgbb)" required className="input input-bordered" />
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">University Country*</label>
+          <input 
+            name="universityCountry" 
+            type="text" 
+            placeholder="Country" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
 
-        <input name="universityCountry" type="text" placeholder="University Country" required className="input input-bordered" />
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">University City*</label>
+          <input 
+            name="universityCity" 
+            type="text" 
+            placeholder="City" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
 
-        <input name="universityCity" type="text" placeholder="University City" required className="input input-bordered" />
-
-        <input name="universityRank" type="number" placeholder="World Ranking" required className="input input-bordered" />
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">World Ranking*</label>
+          <input 
+            name="universityRank" 
+            type="number" 
+            placeholder="e.g. 150" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
 
         
-        <select name="subjectCategory" required className="select select-bordered">
-          <option value="">Subject Category</option>
-          <option value="Agriculture">Agriculture</option>
-          <option value="Engineering">Engineering</option>
-          <option value="Doctor">Doctor</option>
-        </select>
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">Subject Category*</label>
+          <select 
+            name="subjectCategory" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          >
+            <option value="">Select a category</option>
+            <option value="Agriculture">Agriculture</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Doctor">Medical/Doctor</option>
+            <option value="Business">Business</option>
+            <option value="Arts">Arts & Humanities</option>
+          </select>
+        </div>
 
-        <select name="scholarshipCategory" required className="select select-bordered">
-          <option value="">Scholarship Type</option>
-          <option value="Full fund">Full Fund</option>
-          <option value="Partial">Partial</option>
-          <option value="Self-fund">Self-fund</option>
-        </select>
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">Scholarship Type*</label>
+          <select 
+            name="scholarshipCategory" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          >
+            <option value="">Select type</option>
+            <option value="Full fund">Full Fund</option>
+            <option value="Partial">Partial Funding</option>
+            <option value="Self-fund">Self-funded</option>
+          </select>
+        </div>
 
-        <select name="degree" required className="select select-bordered">
-          <option value="">Degree</option>
-          <option value="Diploma">Diploma</option>
-          <option value="Bachelor">Bachelor</option>
-          <option value="Masters">Masters</option>
-        </select>
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">Degree Level*</label>
+          <select 
+            name="degree" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          >
+            <option value="">Select degree</option>
+            <option value="Diploma">Diploma</option>
+            <option value="Bachelor">Bachelor's</option>
+            <option value="Masters">Master's</option>
+            <option value="PhD">PhD</option>
+          </select>
+        </div>
 
-        <input name="tuitionFees" type="text" placeholder="Tuition Fees (optional)" className="input input-bordered" />
+        
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">Tuition Fees</label>
+          <input 
+            name="tuitionFees" 
+            type="text" 
+            placeholder="e.g. $15,000 per year" 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
 
-        <input name="applicationFees" type="text" placeholder="Application Fees" required className="input input-bordered" />
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">Application Fees*</label>
+          <input 
+            name="applicationFees" 
+            type="text" 
+            placeholder="e.g. $50" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
 
-        <input name="serviceCharge" type="text" placeholder="Service Charge" required className="input input-bordered" />
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">Service Charge*</label>
+          <input 
+            name="serviceCharge" 
+            type="text" 
+            placeholder="e.g. $100" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
 
-        <input name="deadline" type="date" placeholder="Application Deadline" required className="input input-bordered" />
+        
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">Application Deadline*</label>
+          <input 
+            name="deadline" 
+            type="date" 
+            required 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+          />
+        </div>
 
-        <input name="postDate" type="date" defaultValue={new Date().toISOString().split('T')[0]} className="input input-bordered" />
+        <div className="space-y-2">
+          <label className="block text-gray-700 font-medium">Posting Date</label>
+          <input 
+            name="postDate" 
+            type="date" 
+            defaultValue={new Date().toISOString().split('T')[0]} 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50"
+            readOnly
+          />
+        </div>
 
-        <input name="email" type="email" defaultValue={user?.email} readOnly className="input input-bordered bg-gray-100" />
+        
+        <div className="md:col-span-2 space-y-2">
+          <label className="block text-gray-700 font-medium">Your Email</label>
+          <input 
+            name="email" 
+            type="email" 
+            defaultValue={user?.email} 
+            readOnly 
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-100"
+          />
+        </div>
 
-        <div className="md:col-span-2 flex justify-end">
-          <button type="submit" className="btn bg-[#254453] text-white hover:bg-[#1d3740]">
+        
+        <div className="md:col-span-2 flex justify-center mt-4">
+          <button 
+            type="submit" 
+            className="px-8 py-3 bg-gradient-to-r from-teal-600 to-teal-900 text-white font-bold rounded-lg shadow-md hover:from-blue-700 hover:to-teal-700 transition-all transform hover:scale-105"
+          >
             Submit Scholarship
           </button>
         </div>

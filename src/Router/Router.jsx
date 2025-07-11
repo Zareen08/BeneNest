@@ -1,6 +1,7 @@
 import {createBrowserRouter} from "react-router";
 import MainLayout from "../Layout/MainLayout";
 import Home from "../Pages/Home/Home";
+import AddScholarship from "../Pages/AddScholarship/AddScholarship";
 
 
 const router = createBrowserRouter([
@@ -12,7 +13,12 @@ const router = createBrowserRouter([
         {
             index: true, 
             Component: Home
-        },]
+        },
+        {
+            path: "/addscholarships", 
+            Component: AddScholarship
+        },
+      ]
   },
 ]);
 

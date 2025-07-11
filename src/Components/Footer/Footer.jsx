@@ -18,7 +18,7 @@ const Footer = () => {
 
         
         <div>
-          <h4 className="text-lg font-semibold mb-3">Quick Links</h4>
+          <h4 className="text-lg font-semibold mb-3">Explore</h4>
           <ul className="space-y-2 text-gray-300">
             <li><Link to="/" className="hover:text-white">Home</Link></li>
             <li><Link to="/scholarships" className="hover:text-white">All Scholarships</Link></li>
