@@ -1,11 +1,18 @@
 import {createBrowserRouter} from "react-router";
-import Header from "../Components/Header/Header";
+import MainLayout from "../Layout/MainLayout";
+import Home from "../Pages/Home/Home";
 
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Header></Header>,
+     path: "/",
+    errorElement: <Error></Error>,
+    Component: MainLayout,
+    children: [
+        {
+            index: true, 
+            Component: Home
+        },]
   },
 ]);
 
