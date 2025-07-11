@@ -39,7 +39,7 @@ const Header = () => {
         </div>
 
           <NavLink to="/" className="btn btn-ghost normal-case ">
-          <img src="/bene.png" alt="BeneNest Scholar" className="w-28 h-12 object-contain" />
+          <img src="/bene.png" alt="BeneNest Scholar" className="w-28 h-12 object-contain" /> 
         </NavLink>
       </div>
       
