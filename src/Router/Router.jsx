@@ -5,6 +5,8 @@ import AddScholarship from "../Pages/AddScholarship/AddScholarship";
 import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Resister";
 import ScholarshipDetails from "../Pages/ScholarshipDetails/ScholarshipDetails";
+import AllScholarships from "../Pages/AllScholarships/AllScholarships";
+
 
 
 const router = createBrowserRouter([
@@ -34,6 +36,11 @@ const router = createBrowserRouter([
             path: "/scholarships/details/:id",
             Component: ScholarshipDetails
        },
+       {
+            path: "/scholarships",
+            Component: AllScholarships
+       },
+    
       ]
   },
 ]);

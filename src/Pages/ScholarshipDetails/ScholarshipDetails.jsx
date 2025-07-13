@@ -64,7 +64,7 @@ const ScholarshipDetails = () => {
       toast.error('Please log in to apply');
       return;
     }
-    navigate(`/apply/${id}`);
+    navigate(`/apply-scholarship/${id}`);
   };
 
   const sliderSettings = {
