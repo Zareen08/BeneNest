@@ -9,11 +9,12 @@ import Register from "../Pages/Register/Resister";
 const router = createBrowserRouter([
   {
      path: "/",
-    errorElement: <Error></Error>,
+   
     Component: MainLayout,
     children: [
         {
             index: true, 
+           
             Component: Home
         },
         {
