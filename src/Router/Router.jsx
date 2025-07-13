@@ -6,6 +6,11 @@ import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Resister";
 import ScholarshipDetails from "../Pages/ScholarshipDetails/ScholarshipDetails";
 import AllScholarships from "../Pages/AllScholarships/AllScholarships";
+import PrivateRoute from "./PrivateRoute";
+import DashboardLayout from "../Layout/DashboardLayout";
+import MyProfile from "../Pages/DashBoard/MyProfile";
+import MyApplications from "../Pages/DashBoard/MyApplications";
+import MyReviews from "../Pages/DashBoard/MyReviews";
 
 
 
@@ -43,6 +48,15 @@ const router = createBrowserRouter([
     
       ]
   },
+  {
+  path: "/dashboard",
+  element: <PrivateRoute> <DashboardLayout /></PrivateRoute>,
+  children: [
+    { path: "profile", element: <MyProfile /> },
+    { path: "applications", element: <MyApplications /> },
+    { path: "reviews", element: <MyReviews /> },
+  ]
+}
 ]);
 
 export default router;
