@@ -13,7 +13,7 @@ const AddScholarship = () => {
     const scholarship = Object.fromEntries(formData.entries());
 
     try {
-      const response = await fetch('', {
+      const response = await fetch('http://localhost:4000/scholarships', {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
