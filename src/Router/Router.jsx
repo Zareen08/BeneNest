@@ -4,6 +4,7 @@ import Home from "../Pages/Home/Home";
 import AddScholarship from "../Pages/AddScholarship/AddScholarship";
 import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Resister";
+import ScholarshipDetails from "../Pages/ScholarshipDetails/ScholarshipDetails";
 
 
 const router = createBrowserRouter([
@@ -29,6 +30,10 @@ const router = createBrowserRouter([
             path: "/register", 
             Component: Register
         },
+       {
+            path: "/scholarships/details/:id",
+            Component: ScholarshipDetails
+       },
       ]
   },
 ]);

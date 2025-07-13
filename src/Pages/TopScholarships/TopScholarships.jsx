@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { FaMapMarkerAlt, FaStar, FaCalendarAlt, FaArrowRight } from 'react-icons/fa';
 
 const fetchTopScholarships = async () => {
-  const res = await fetch('http://localhost:4000/scholarships'); 
+  const res = await fetch('http://localhost:4000/top-scholarships'); 
   if (!res.ok) throw new Error('Failed to fetch scholarships');
   return res.json();
 };
@@ -18,8 +18,6 @@ const TopScholarships = () => {
   if (isLoading) return <p className="text-center py-10">Loading scholarships...</p>;
   if (isError) return <p className="text-center text-red-500 py-10">Failed to load scholarships</p>;
 
-  const topSix = scholarships.slice(0, 6);
-
   return (
     <section className="py-12 px-4 bg-base-100">
       <div className="max-w-6xl mx-auto">
@@ -27,7 +25,7 @@ const TopScholarships = () => {
         <p className="text-center text-gray-600 mb-10">Explore the most sought-after scholarships</p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {topSix.map((scholarship) => (
+          {scholarships.map((scholarship) => (
             <div key={scholarship._id} className="card bg-white shadow-lg rounded-xl overflow-hidden border border-base-200">
               <div className="p-4">
                 <div className="flex items-center gap-4 mb-4">
@@ -54,7 +52,9 @@ const TopScholarships = () => {
                 <div className="flex items-center justify-between mt-4">
                   <div className="flex items-center gap-1 text-yellow-500">
                     <FaStar />
-                    <span className="font-semibold">{scholarship.rating?.toFixed(1) || "4.5"}</span>
+                    <span className="font-semibold">
+                      {typeof scholarship.rating === 'number' ? scholarship.rating.toFixed(1) : '4.5'}
+                    </span>
                   </div>
                   <Link
                     to={`/scholarships/details/${scholarship._id}`}
@@ -68,16 +68,14 @@ const TopScholarships = () => {
           ))}
         </div>
 
-        {scholarships.length > 6 && (
-          <div className="text-center mt-10">
-            <Link
-              to="/scholarships"
-              className="btn bg-teal-600 text-white hover:bg-teal-700"
-            >
-              View All Scholarships
-            </Link>
-          </div>
-        )}
+        <div className="text-center mt-10">
+          <Link
+            to="/scholarships"
+            className="btn bg-teal-600 text-white hover:bg-teal-700"
+          >
+            View All Scholarships
+          </Link>
+        </div>
       </div>
     </section>
   );
