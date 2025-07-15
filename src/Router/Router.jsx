@@ -11,6 +11,9 @@ import DashboardLayout from "../Layout/DashboardLayout";
 import MyProfile from "../Pages/DashBoard/MyProfile";
 import MyApplications from "../Pages/DashBoard/MyApplications";
 import MyReviews from "../Pages/DashBoard/MyReviews";
+import ApplyScholarship from "../Pages/ApplyScholarships/ApplyScholarship";
+import FindByCat from "../Pages/FindByCat/FindByCat";
+import { homeLoader } from "../Components/HomeLoader/HomeLoader";
 
 
 
@@ -22,7 +25,7 @@ const router = createBrowserRouter([
     children: [
         {
             index: true, 
-           
+            loader: homeLoader,
             Component: Home
         },
         {
@@ -44,6 +47,16 @@ const router = createBrowserRouter([
        {
             path: "/scholarships",
             Component: AllScholarships
+       },
+    
+       {
+            path: "/apply-scholarship/:id",
+            Component: ApplyScholarship
+       },
+       {
+             path: '/scholarships/:scholarshipCategory',
+            
+            Component:FindByCat
        },
     
       ]

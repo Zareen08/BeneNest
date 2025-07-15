@@ -25,7 +25,7 @@ const Categories = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {categories.map((cat) => (
-           <Link to={`/scholarships/${cat._id}`} key={cat._id} className="group">
+           <Link to={`/scholarships/${cat.name}`} key={cat._id} className="group">
            <div className="p-6 rounded-xl shadow-lg bg-base text-teal-700 transform transition hover:scale-105">
            <img src={cat.img} alt={cat.name} className="w-25 h-25 mx-auto mb-3" />
            <h3 className="text-xl font-semibold">{cat.name}</h3>

@@ -140,9 +140,9 @@ const AddScholarship = () => {
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
           >
             <option value="">Select type</option>
-            <option value="Full fund">Full Fund</option>
-            <option value="Partial">Partial Funding</option>
-            <option value="Self-fund">Self-funded</option>
+            <option value="Full fund">Full fund</option>
+            <option value="Partial fund">Partial fund</option>
+            <option value="Self fund">Self fund</option>
           </select>
         </div>
 
