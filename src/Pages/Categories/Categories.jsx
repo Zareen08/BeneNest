@@ -20,8 +20,8 @@ const Categories = () => {
   return (
     <section className="py-10 px-4 bg-base-200">
       <div className="max-w-6xl mx-auto text-center">
-        <h2 className="text-3xl font-bold mb-2 text-teal-700">Explore By Subject</h2>
-        <p className="text-gray-600 mb-8">Browse scholarships by subject category</p>
+        <h2 className="text-3xl font-bold mb-2 text-teal-700">Explore By Scholarship Category</h2>
+        <p className="text-gray-600 mb-8">Browse scholarships by scholarship category</p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {categories.map((cat) => (

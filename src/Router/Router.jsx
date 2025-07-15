@@ -14,6 +14,8 @@ import MyReviews from "../Pages/DashBoard/MyReviews";
 import ApplyScholarship from "../Pages/ApplyScholarships/ApplyScholarship";
 import FindByCat from "../Pages/FindByCat/FindByCat";
 import { homeLoader } from "../Components/HomeLoader/HomeLoader";
+import PaymentSuccess from "../Pages/Home/PaymentSuccess/PaymentSuccess";
+import DashboardHome from "../Pages/DashBoard/DashboardHome";
 
 
 
@@ -58,6 +60,14 @@ const router = createBrowserRouter([
             
             Component:FindByCat
        },
+       {
+  path: '/payment-success',
+  Component: PaymentSuccess
+},
+{
+  path: '/payment-cancel',
+  element: <div className="text-center py-20">Payment cancelled.</div>
+}
     
       ]
   },
@@ -65,6 +75,7 @@ const router = createBrowserRouter([
   path: "/dashboard",
   element: <PrivateRoute> <DashboardLayout /></PrivateRoute>,
   children: [
+    {path: '/dashboard', element: <DashboardHome /> },
     { path: "profile", element: <MyProfile /> },
     { path: "applications", element: <MyApplications /> },
     { path: "reviews", element: <MyReviews /> },

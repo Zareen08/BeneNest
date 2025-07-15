@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Outlet, NavLink } from 'react-router';
-import { FaUser, FaClipboardList, FaStar, FaBars, FaTimes } from 'react-icons/fa';
+import { FaUser, FaClipboardList, FaStar, FaBars, FaTimes, FaHome } from 'react-icons/fa';
 
 const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -9,8 +9,7 @@ const DashboardLayout = () => {
 
   return (
     <div className="min-h-screen flex">
-
-      {/* Mobile top bar with hamburger */}
+      
       <header className="bg-teal-700 text-white p-4 flex items-center justify-between md:hidden">
         <h2 className="text-lg font-bold">🎓 Dashboard</h2>
         <button onClick={toggleSidebar} aria-label="Toggle Menu">
@@ -18,7 +17,7 @@ const DashboardLayout = () => {
         </button>
       </header>
 
-      {/* Sidebar */}
+      
       <aside
         className={`
           fixed top-0 left-0 h-full bg-gradient-to-b from-teal-700 to-teal-900 text-white p-6
@@ -29,6 +28,7 @@ const DashboardLayout = () => {
       >
         <h2 className="text-2xl font-bold mb-10 text-center md:block hidden">🎓 Dashboard</h2>
         <nav className="space-y-4">
+          
           <NavLink
             to="/"
             onClick={() => setSidebarOpen(false)}
@@ -38,8 +38,9 @@ const DashboardLayout = () => {
               }`
             }
           >
-            Home
+            <FaHome /> Home
           </NavLink>
+
           <NavLink
             to="/dashboard/profile"
             onClick={() => setSidebarOpen(false)}
@@ -51,6 +52,7 @@ const DashboardLayout = () => {
           >
             <FaUser /> My Profile
           </NavLink>
+
           <NavLink
             to="/dashboard/applications"
             onClick={() => setSidebarOpen(false)}
@@ -62,6 +64,7 @@ const DashboardLayout = () => {
           >
             <FaClipboardList /> My Applications
           </NavLink>
+
           <NavLink
             to="/dashboard/reviews"
             onClick={() => setSidebarOpen(false)}
@@ -76,10 +79,10 @@ const DashboardLayout = () => {
         </nav>
       </aside>
 
-      {/* Main Content */}
+      
       <main
         className="flex-1 bg-gray-100 p-4 md:p-8 overflow-x-hidden min-h-screen"
-        onClick={() => sidebarOpen && setSidebarOpen(false)} // Close sidebar on outside click
+        onClick={() => sidebarOpen && setSidebarOpen(false)}
       >
         <Outlet />
       </main>
