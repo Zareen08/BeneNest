@@ -6,14 +6,14 @@ const MyReviews = () => {
   const { user } = useContext(AuthContext);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [editReview, setEditReview] = useState(null); 
+  const [editReview, setEditReview] = useState(null);
   const [formData, setFormData] = useState({ rating: '', comment: '' });
 
   
   useEffect(() => {
     if (!user?.email) return;
-    setLoading(true);
 
+    setLoading(true);
     fetch(`http://localhost:4000/reviews?userEmail=${user.email}`)
       .then(res => res.json())
       .then(data => {
@@ -26,13 +26,15 @@ const MyReviews = () => {
       });
   }, [user?.email]);
 
-  
+ 
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this review?')) return;
     try {
-      const res = await fetch(`http://localhost:4000/reviews/${id}`, { method: 'DELETE' });
+      const res = await fetch(`http://localhost:4000/reviews/${id}`, {
+        method: 'DELETE',
+      });
       if (res.ok) {
-        setReviews(reviews.filter(r => r._id !== id));
+        setReviews(prev => prev.filter(r => r._id !== id));
         toast.success('Review deleted successfully');
       } else {
         toast.error('Failed to delete review');
@@ -42,13 +44,12 @@ const MyReviews = () => {
     }
   };
 
-  
+ 
   const openEditModal = (review) => {
     setEditReview(review);
     setFormData({ rating: review.rating, comment: review.comment });
   };
 
-  
   const handleChange = (e) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -64,7 +65,7 @@ const MyReviews = () => {
       });
       if (res.ok) {
         const updatedReview = await res.json();
-        setReviews(reviews.map(r => (r._id === editReview._id ? updatedReview : r)));
+        setReviews(prev => prev.map(r => (r._id === editReview._id ? updatedReview : r)));
         toast.success('Review updated successfully');
         setEditReview(null);
       } else {
@@ -76,12 +77,24 @@ const MyReviews = () => {
   };
 
   if (loading) return <p className="text-center py-10">Loading your reviews...</p>;
-
-  if (!reviews.length) return <p className="text-center py-10 text-gray-600">You have not written any reviews yet.</p>;
+  if (!reviews.length)
+    return (
+      <p className="text-center py-10 text-gray-600">
+        You have not written any reviews yet.
+      </p>
+    );
 
   return (
     <div className="max-w-6xl mx-auto p-6 bg-white rounded shadow mt-8">
-      <h2 className="text-3xl font-bold text-teal-700 mb-6 text-center">My Reviews</h2>
+      <h2 className="text-3xl font-bold text-teal-700 mb-6 text-center">
+        My Reviews
+      </h2>
+
+      {user?.role && user.role !== 'user' && (
+        <p className="text-center mb-4 text-sm text-teal-600">
+          Your Role: <span className="font-semibold capitalize">{user.role}</span>
+        </p>
+      )}
 
       <table className="w-full table-auto border-collapse border border-gray-300">
         <thead>
@@ -99,7 +112,9 @@ const MyReviews = () => {
               <td className="border border-gray-300 p-2">{review.scholarshipName}</td>
               <td className="border border-gray-300 p-2">{review.universityName}</td>
               <td className="border border-gray-300 p-2">{review.comment}</td>
-              <td className="border border-gray-300 p-2">{new Date(review.reviewDate).toLocaleDateString()}</td>
+              <td className="border border-gray-300 p-2">
+                {new Date(review.reviewDate).toLocaleDateString()}
+              </td>
               <td className="border border-gray-300 p-2 space-x-2 text-center">
                 <button
                   onClick={() => openEditModal(review)}
@@ -119,7 +134,7 @@ const MyReviews = () => {
         </tbody>
       </table>
 
-      
+    
       {editReview && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
@@ -132,7 +147,9 @@ const MyReviews = () => {
             <h3 className="text-xl font-bold mb-4">Edit Review</h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block font-medium mb-1" htmlFor="rating">Rating (1-5)</label>
+                <label className="block font-medium mb-1" htmlFor="rating">
+                  Rating (1-5)
+                </label>
                 <input
                   id="rating"
                   name="rating"
@@ -146,7 +163,9 @@ const MyReviews = () => {
                 />
               </div>
               <div>
-                <label className="block font-medium mb-1" htmlFor="comment">Comment</label>
+                <label className="block font-medium mb-1" htmlFor="comment">
+                  Comment
+                </label>
                 <textarea
                   id="comment"
                   name="comment"

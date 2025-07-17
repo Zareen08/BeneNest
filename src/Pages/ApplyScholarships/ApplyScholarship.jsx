@@ -27,24 +27,25 @@ const ApplyScholarship = () => {
     e.preventDefault();
     const form = e.target;
     const applicationData = {
-      phone: form.phone.value,
-      photo: form.photo.value,
-      address: form.address.value,
-      gender: form.gender.value,
-      degree: form.degree.value,
-      sscResult: form.sscResult.value,
-      hscResult: form.hscResult.value,
-      studyGap: form.studyGap.value,
-      universityName: scholarship.universityName,
-      scholarshipCategory: scholarship.scholarshipCategory,
-      subjectCategory: scholarship.subjectCategory,
-      userName: user.displayName,
-      email: user.email,
-      userId: user._id,
-      scholarshipId: scholarship._id,
-      appliedDate: new Date().toISOString(),
-      status: 'pending',
-    };
+  phone: form.phone.value,
+  photo: form.photo.value,
+  address: form.address.value,
+  gender: form.gender.value,
+  degree: form.degree.value,
+  sscResult: form.sscResult.value,
+  hscResult: form.hscResult.value,
+  studyGap: form.studyGap.value,
+  universityName: scholarship.universityName,
+  scholarshipCategory: scholarship.scholarshipCategory,
+  subjectCategory: scholarship.subjectCategory,
+  userName: user.displayName || user.name,
+  userEmail: user.email, 
+  userId: user._id,
+  scholarshipId: scholarship._id,
+  appliedDate: new Date().toISOString(),
+  status: 'pending',
+};
+
 
     try {
       

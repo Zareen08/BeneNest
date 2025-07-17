@@ -1,11 +1,61 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { Outlet, NavLink } from 'react-router';
-import { FaUser, FaClipboardList, FaStar, FaBars, FaTimes, FaHome } from 'react-icons/fa';
+import {
+  FaUser,
+  FaClipboardList,
+  FaStar,
+  FaBars,
+  FaTimes,
+  FaHome,
+  FaPlusCircle,
+  FaUsers
+} from 'react-icons/fa';
+import { AuthContext } from '../Provider/AuthContext';
+
+
+
 
 const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { user } = useContext(AuthContext);
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
+
+  
+  const commonLinks = [
+    { to: '/dashboard/profile', label: 'My Profile', icon: <FaUser /> },
+    { to: '/dashboard/applications', label: 'My Applications', icon: <FaClipboardList /> },
+    { to: '/dashboard/reviews', label: 'My Reviews', icon: <FaStar /> },
+     
+  ];
+
+  
+  const moderatorLinks = [
+     { to: '/dashboard/profile', label: 'Moderator Profile', icon: <FaUser /> },
+    { to: '/dashboard/manage-scholarships', label: 'Manage Scholarships', icon: <FaClipboardList /> },
+    { to: '/dashboard/all-reviews', label: 'All Reviews', icon: <FaStar /> },
+    { to: '/dashboard/all-applied-scholarship', label: 'All Applied Scholarship', icon: <FaClipboardList /> },
+    { to: '/dashboard/add-scholarship', label: 'Add Scholarship', icon: <FaPlusCircle /> }
+  ];
+
+  
+  const adminLinks = [
+    { to: '/dashboard/profile', label: 'Admin Profile', icon: <FaUser /> },
+    { to: '/dashboard/add-scholarship', label: 'Add Scholarship', icon: <FaPlusCircle /> },
+    { to: '/dashboard/manage-scholarships', label: 'Manage Scholarship', icon: <FaClipboardList /> },
+    { to: '/dashboard/manage-applied-application', label: 'Manage Applied Application', icon: <FaClipboardList /> },
+    { to: '/dashboard/manage-users', label: 'Manage Users', icon: <FaUsers /> },
+    { to: '/dashboard/manage-review', label: 'Manage Review', icon: <FaStar /> }
+  ];
+
+ 
+  let sidebarLinks = [...commonLinks];
+  if (user?.role === 'moderator') {
+    sidebarLinks = [...moderatorLinks];
+  }
+  if (user?.role === 'admin') {
+    sidebarLinks = [...adminLinks]; 
+  }
 
   return (
     <div className="min-h-screen flex">
@@ -41,41 +91,21 @@ const DashboardLayout = () => {
             <FaHome /> Home
           </NavLink>
 
-          <NavLink
-            to="/dashboard/profile"
-            onClick={() => setSidebarOpen(false)}
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded hover:bg-teal-800 transition ${
-                isActive ? 'bg-teal-800' : ''
-              }`
-            }
-          >
-            <FaUser /> My Profile
-          </NavLink>
-
-          <NavLink
-            to="/dashboard/applications"
-            onClick={() => setSidebarOpen(false)}
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded hover:bg-teal-800 transition ${
-                isActive ? 'bg-teal-800' : ''
-              }`
-            }
-          >
-            <FaClipboardList /> My Applications
-          </NavLink>
-
-          <NavLink
-            to="/dashboard/reviews"
-            onClick={() => setSidebarOpen(false)}
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded hover:bg-teal-800 transition ${
-                isActive ? 'bg-teal-800' : ''
-              }`
-            }
-          >
-            <FaStar /> My Reviews
-          </NavLink>
+          
+          {sidebarLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              onClick={() => setSidebarOpen(false)}
+              className={({ isActive }) =>
+                `flex items-center gap-2 px-4 py-2 rounded hover:bg-teal-800 transition ${
+                  isActive ? 'bg-teal-800' : ''
+                }`
+              }
+            >
+              {link.icon} {link.label}
+            </NavLink>
+          ))}
         </nav>
       </aside>
 

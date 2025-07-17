@@ -22,28 +22,59 @@ const Register = () => {
       });
   };
 
-  const handleReg = e => {
-    e.preventDefault();
-    const form = e.target;
-    const email = form.email.value;
-    const password = form.password.value;
+  
+    const handleReg = (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.name.value;
+  const email = form.email.value;
+  const photoURL = form.photo.value;
+  const password = form.password.value;
 
-    const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
-    if (!passwordRegex.test(password)) {
-      toast.error('Password must be at least 8 characters, include one uppercase letter and one number');
-      return;
-    }
+  
+  const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+  if (!passwordRegex.test(password)) {
+    toast.error('Password must be at least 8 characters, include one uppercase letter and one number');
+    return;
+  }
 
-    createUser(email, password)
-      .then(() => {
-        toast.success('Account created successfully');
-        navigate('/');
+ 
+  createUser(email, password)
+    .then(() => {
+    
+      const newUser = {
+        name,
+        email,
+        photoURL,
+        role: 'user', 
+        createdAt: new Date(),
+      };
+
+      fetch('http://localhost:4000/users', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newUser),
       })
-      .catch(error => {
-        console.error(error);
-        toast.error(error.message || 'Registration failed');
-      });
-  };
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.insertedId) {
+            toast.success('Account created & saved to database');
+          } else {
+            toast.info('Account created, user already exists in DB');
+          }
+          navigate('/');
+        })
+        .catch((err) => {
+          console.error('Error saving user in DB:', err);
+          toast.error('Account created but failed to save in DB');
+        });
+    })
+    .catch((error) => {
+      console.error('Registration error:', error);
+      toast.error(error.message || 'Registration failed');
+    });
+};
+
 
   return (
     <div className="min-h-screen bg-base flex flex-col">

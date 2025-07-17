@@ -1,10 +1,9 @@
 import React, { useEffect, useState, useContext } from 'react';
 import Swal from 'sweetalert2';
-import { AuthContext } from '../../Provider/AuthContext'; 
-import Modal from 'react-modal'; 
-import { Link } from 'react-router';
-
-Modal.setAppElement('#root'); 
+import { AuthContext } from '../../Provider/AuthContext';
+import Modal from 'react-modal';
+import { Link } from 'react-router'; 
+Modal.setAppElement('#root');
 
 const MyApplications = () => {
   const { user } = useContext(AuthContext);
@@ -18,17 +17,21 @@ const MyApplications = () => {
     reviewDate: new Date().toISOString().slice(0, 10),
   });
 
+  
   useEffect(() => {
     if (!user?.email) return;
 
     const fetchApplications = async () => {
       setLoading(true);
       try {
-        const res = await fetch(`http://localhost:4000/applications?userEmail=${user.email}`);
+        const res = await fetch(
+          `http://localhost:4000/applications?userEmail=${user.email}`
+        );
         const data = await res.json();
         setApplications(data);
       } catch (err) {
         console.error('Failed to fetch applications:', err);
+        Swal.fire('Error', 'Failed to load applications.', 'error');
       } finally {
         setLoading(false);
       }
@@ -37,19 +40,7 @@ const MyApplications = () => {
     fetchApplications();
   }, [user?.email]);
 
-  const handleEdit = (application) => {
-    if (application.applicationStatus !== 'pending') {
-      Swal.fire({
-        icon: 'warning',
-        title: 'Edit Not Allowed',
-        text: 'You can only edit applications that are pending.',
-      });
-      return;
-    }
-    
-    Swal.fire('Edit feature not implemented in this demo');
-  };
-
+ 
   const handleCancel = async (applicationId) => {
     const confirm = await Swal.fire({
       title: 'Are you sure?',
@@ -61,14 +52,15 @@ const MyApplications = () => {
 
     if (confirm.isConfirmed) {
       try {
-        const res = await fetch(`http://localhost:4000/applications/${applicationId}/cancel`, {
-          method: 'PUT',
-        });
+        const res = await fetch(
+          `http://localhost:4000/applications/${applicationId}/cancel`,
+          { method: 'PUT' }
+        );
         if (res.ok) {
           Swal.fire('Cancelled!', 'Your application has been cancelled.', 'success');
           setApplications((prev) =>
             prev.map((app) =>
-              app._id === applicationId ? { ...app, applicationStatus: 'Rejected' } : app
+              app._id === applicationId ? { ...app, applicationStatus: 'rejected' } : app
             )
           );
         }
@@ -78,6 +70,7 @@ const MyApplications = () => {
     }
   };
 
+ 
   const openReviewModal = (application) => {
     setSelectedApplication(application);
     setReviewData({
@@ -93,11 +86,13 @@ const MyApplications = () => {
     setSelectedApplication(null);
   };
 
+  
   const handleReviewChange = (e) => {
     const { name, value } = e.target;
     setReviewData((prev) => ({ ...prev, [name]: value }));
   };
 
+ 
   const submitReview = async (e) => {
     e.preventDefault();
     if (!selectedApplication) return;
@@ -107,7 +102,7 @@ const MyApplications = () => {
       scholarshipName: selectedApplication.scholarshipName,
       universityName: selectedApplication.universityName,
       universityId: selectedApplication.universityId,
-      userName: user.displayName || user.name,
+      userName: user.displayName || user.name || 'Anonymous',
       userEmail: user.email,
       userImage: user.photoURL || '',
       rating: parseFloat(reviewData.rating),
@@ -132,8 +127,9 @@ const MyApplications = () => {
     }
   };
 
-  if (loading) return <p>Loading your applications...</p>;
-  if (applications.length === 0) return <p>You have no applications yet.</p>;
+  if (loading) return <p className="p-4">Loading your applications...</p>;
+  if (applications.length === 0)
+    return <p className="p-4">You have not applied for any scholarships yet.</p>;
 
   return (
     <div className="overflow-x-auto p-4">
@@ -148,7 +144,7 @@ const MyApplications = () => {
             <th className="p-3">Applied Degree</th>
             <th className="p-3">Application Fees</th>
             <th className="p-3">Service Charge</th>
-            <th className="p-3">Application Status</th>
+            <th className="p-3">Status</th>
             <th className="p-3">Actions</th>
           </tr>
         </thead>
@@ -156,14 +152,16 @@ const MyApplications = () => {
           {applications.map((app) => (
             <tr key={app._id} className="border-b">
               <td className="p-3">{app.universityName}</td>
-              <td className="p-3">{`${app.universityCity}, ${app.universityCountry}`}</td>
+              <td className="p-3">
+                {app.universityCity}, {app.universityCountry}
+              </td>
               <td className="p-3">{app.applicationFeedback || 'N/A'}</td>
               <td className="p-3">{app.subjectCategory}</td>
               <td className="p-3">{app.appliedDegree}</td>
               <td className="p-3">${app.applicationFees}</td>
               <td className="p-3">${app.serviceCharge}</td>
-              <td className="p-3 font-semibold">
-                {(app.applicationStatus?.charAt(0).toUpperCase() + app.applicationStatus?.slice(1)) || 'Pending'}
+              <td className="p-3 font-semibold capitalize">
+                {app.applicationStatus || 'pending'}
               </td>
               <td className="p-3 space-x-2">
                 <Link
@@ -172,18 +170,15 @@ const MyApplications = () => {
                 >
                   Details
                 </Link>
-                <button
-                  onClick={() => handleEdit(app)}
-                  className="btn btn-sm bg-yellow-500 text-white hover:bg-yellow-600"
-                >
-                  Edit
-                </button>
-                <button
-                  onClick={() => handleCancel(app._id)}
-                  className="btn btn-sm bg-red-600 text-white hover:bg-red-700"
-                >
-                  Cancel
-                </button>
+              
+                {app.applicationStatus === 'pending' && (
+                  <button
+                    onClick={() => handleCancel(app._id)}
+                    className="btn btn-sm bg-red-600 text-white hover:bg-red-700"
+                  >
+                    Cancel
+                  </button>
+                )}
                 <button
                   onClick={() => openReviewModal(app)}
                   className="btn btn-sm bg-blue-600 text-white hover:bg-blue-700"
@@ -196,7 +191,7 @@ const MyApplications = () => {
         </tbody>
       </table>
 
-      
+     
       <Modal
         isOpen={modalIsOpen}
         onRequestClose={closeReviewModal}
@@ -204,7 +199,9 @@ const MyApplications = () => {
         className="max-w-lg mx-auto mt-20 bg-white p-6 rounded shadow-lg"
         overlayClassName="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center"
       >
-        <h3 className="text-xl font-bold mb-4">Add Review for {selectedApplication?.scholarshipName}</h3>
+        <h3 className="text-xl font-bold mb-4">
+          Add Review for {selectedApplication?.scholarshipName}
+        </h3>
         <form onSubmit={submitReview} className="space-y-4">
           <div>
             <label className="block font-semibold">Rating (1 to 5):</label>
@@ -229,7 +226,7 @@ const MyApplications = () => {
               required
               rows="4"
               className="w-full border rounded px-3 py-2"
-            />
+            ></textarea>
           </div>
           <div>
             <label className="block font-semibold">Review Date:</label>
@@ -242,7 +239,6 @@ const MyApplications = () => {
               className="w-full border rounded px-3 py-2"
             />
           </div>
-
           <div className="flex justify-end space-x-2">
             <button
               type="button"
@@ -251,7 +247,10 @@ const MyApplications = () => {
             >
               Cancel
             </button>
-            <button type="submit" className="btn btn-sm bg-teal-600 text-white hover:bg-teal-700">
+            <button
+              type="submit"
+              className="btn btn-sm bg-teal-600 text-white hover:bg-teal-700"
+            >
               Submit Review
             </button>
           </div>

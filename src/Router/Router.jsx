@@ -1,7 +1,6 @@
-import {createBrowserRouter} from "react-router";
+import { createBrowserRouter } from "react-router";
 import MainLayout from "../Layout/MainLayout";
 import Home from "../Pages/Home/Home";
-import AddScholarship from "../Pages/AddScholarship/AddScholarship";
 import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Resister";
 import ScholarshipDetails from "../Pages/ScholarshipDetails/ScholarshipDetails";
@@ -16,71 +15,90 @@ import FindByCat from "../Pages/FindByCat/FindByCat";
 import { homeLoader } from "../Components/HomeLoader/HomeLoader";
 import PaymentSuccess from "../Pages/Home/PaymentSuccess/PaymentSuccess";
 import DashboardHome from "../Pages/DashBoard/DashboardHome";
-
-
+import Terms from "../Pages/Terms/Terms";
+import AllReviews from "../Pages/DashBoard/AllReviews";
+import AllAppliedScholarship from "../Pages/DashBoard/AllAppliedScholarship";
+import AddScholarship from "../Pages/DashBoard/AddScholarship";
+import ManageScholarships from "../Pages/DashBoard/ManageScholarship";
+import ManageAppliedApplication from "../Pages/DashBoard/ManageAppliedApplication";
+import ManageUsers from "../Pages/DashBoard/ManageUsers";
+import ManageReview from "../Pages/DashBoard/ManageReview";
 
 const router = createBrowserRouter([
   {
-     path: "/",
-   
+    path: "/",
     Component: MainLayout,
     children: [
-        {
-            index: true, 
-            loader: homeLoader,
-            Component: Home
-        },
-        {
-            path: "/addscholarships", 
-            Component: AddScholarship
-        },
-        {
-            path: "/login", 
-            Component: Login
-        },
-        {
-            path: "/register", 
-            Component: Register
-        },
-       {
-            path: "/scholarships/details/:id",
-            Component: ScholarshipDetails
-       },
-       {
-            path: "/scholarships",
-            Component: AllScholarships
-       },
-    
-       {
-            path: "/apply-scholarship/:id",
-            Component: ApplyScholarship
-       },
-       {
-             path: '/scholarships/:scholarshipCategory',
-            
-            Component:FindByCat
-       },
-       {
-  path: '/payment-success',
-  Component: PaymentSuccess
-},
-{
-  path: '/payment-cancel',
-  element: <div className="text-center py-20">Payment cancelled.</div>
-}
-    
-      ]
+      {
+        index: true,
+        loader: homeLoader,
+        Component: Home,
+      },
+      {
+        path: "/login",
+        Component: Login,
+      },
+      {
+        path: "/register",
+        Component: Register,
+      },
+      {
+        path: "/scholarships/details/:id",
+        Component: ScholarshipDetails,
+      },
+      {
+        path: "/scholarships",
+        Component: AllScholarships,
+      },
+      {
+        path: "/apply-scholarship/:id",
+        element: (
+          <PrivateRoute>
+            <ApplyScholarship />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/scholarships/:scholarshipCategory",
+        Component: FindByCat,
+      },
+      {
+        path: "/payment-success",
+        Component: PaymentSuccess,
+      },
+      {
+        path: "/payment-cancel",
+        element: <div className="text-center py-20">Payment cancelled.</div>,
+      },
+      {
+        path: "/terms",
+        element: <Terms />,
+      },
+    ],
   },
+
+  
   {
-  path: "/dashboard",
-  element: <PrivateRoute> <DashboardLayout /></PrivateRoute>,
-  children: [
-    {path: '/dashboard', element: <DashboardHome /> },
-    { path: "profile", element: <MyProfile /> },
-    { path: "applications", element: <MyApplications /> },
-    { path: "reviews", element: <MyReviews /> },
-  ]
-}
+    path: "/dashboard",
+    element: (
+      <PrivateRoute>
+        <DashboardLayout />
+      </PrivateRoute>
+    ),
+    children: [
+      { path: "", element: <DashboardHome /> },
+      { path: "profile", element: <MyProfile /> },
+      { path: "applications", element: <MyApplications /> },
+      { path: "reviews", element: <MyReviews /> },
+      { path: "manage-scholarships", element: <ManageScholarships /> },
+      { path: "all-reviews", element: <AllReviews /> },
+      { path: "all-applied-scholarship", element: <AllAppliedScholarship /> },
+      { path: "add-scholarship", element: <AddScholarship /> },
+      { path: "manage-applied-application", element: <ManageAppliedApplication /> },
+      { path: "manage-users", element: <ManageUsers /> },
+      { path: "manage-review", element: <ManageReview /> },
+    ],
+  },
 ]);
 
 export default router;

@@ -1,7 +1,9 @@
 import React, { useContext } from 'react';
-import { AuthContext } from '../../Provider/AuthContext';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { AuthContext } from '../../Provider/AuthContext';
+
+
 
 const AddScholarship = () => {
   const { user } = useContext(AuthContext);
