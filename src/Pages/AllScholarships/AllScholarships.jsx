@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router';
+import { Link } from 'react-router'; 
 import { FaArrowRight, FaMapMarkerAlt, FaCalendarAlt } from 'react-icons/fa';
 import Loader from '../../Components/Loader/Loader';
 
 const fetchScholarships = async ({ page, limit }) => {
-  const res = await fetch(`https://scholarship-server-tan.vercel.app/scholarships?page=${page}&limit=${limit}`);
+  const res = await fetch(
+    `https://scholarship-server-tan.vercel.app/scholarships?page=${page}&limit=${limit}`
+  );
   if (!res.ok) throw new Error('Failed to fetch scholarships');
   return res.json();
 };
@@ -17,26 +19,23 @@ const AllScholarships = () => {
   const { data, isLoading, isError } = useQuery({
     queryKey: ['scholarships', page],
     queryFn: () => fetchScholarships({ page, limit }),
-    keepPreviousData: true,
+    placeholderData: (prev) => prev, 
   });
 
-  if (isLoading) return <Loader></Loader>;
+  if (isLoading) return <Loader />;
   if (isError) return <p className="text-center text-red-500 py-10">Failed to load scholarships</p>;
 
   return (
     <div className="py-12 px-4 max-w-6xl mx-auto">
       <h2 className="text-3xl font-bold text-center text-teal-700 mb-8">All Scholarships</h2>
 
-    
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {data?.data?.map((scholarship) => (
           <div
             key={scholarship._id}
             className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-100 flex flex-col justify-between h-full"
           >
-           
             <div className="p-5 flex flex-col gap-4 flex-grow">
-           
               <div className="flex items-center gap-4">
                 <div className="relative flex-shrink-0">
                   <img
@@ -58,25 +57,21 @@ const AllScholarships = () => {
                 </div>
               </div>
 
-             
               <div className="space-y-3 text-sm text-gray-600">
                 <div className="flex items-center gap-2">
                   <FaMapMarkerAlt className="text-teal-500 flex-shrink-0" />
                   <span>{scholarship.universityCity}, {scholarship.universityCountry}</span>
                 </div>
-
                 <div className="flex items-center gap-2">
                   <span className="font-medium">Subject:</span>
                   <span>{scholarship.subjectCategory}</span>
                 </div>
-
                 <div className="flex items-center gap-2">
                   <span className="font-medium">Fee:</span>
                   <span className={scholarship.applicationFees === 0 ? "text-green-600 font-semibold" : ""}>
                     {scholarship.applicationFees === 0 ? "Free" : `$${scholarship.applicationFees}`}
                   </span>
                 </div>
-
                 <div className="flex items-center gap-2 text-red-500">
                   <FaCalendarAlt className="flex-shrink-0" />
                   <span className="font-medium">Deadline: {scholarship.applicationDeadline}</span>
@@ -84,7 +79,6 @@ const AllScholarships = () => {
               </div>
             </div>
 
-          
             <div className="mt-auto border-t border-gray-100">
               <Link
                 to={`/scholarships/details/${scholarship._id}`}
@@ -98,7 +92,6 @@ const AllScholarships = () => {
         ))}
       </div>
 
-     
       <div className="mt-8 flex justify-center items-center gap-2">
         <button
           className="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300 disabled:opacity-50"
