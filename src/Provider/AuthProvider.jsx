@@ -8,6 +8,7 @@ import {
   signInWithPopup,
   signOut,
 } from "firebase/auth";
+import axios from "axios"; // use axios for JWT request
 import { auth } from "../firebase/firebase.init";
 
 const gProvider = new GoogleAuthProvider();
@@ -33,6 +34,7 @@ const AuthProvider = ({ children }) => {
 
   const logOut = async () => {
     setLoading(true);
+    localStorage.removeItem("bene_token"); // Remove JWT token on logout
     await signOut(auth);
     setUser(null);
     setLoading(false);
@@ -42,7 +44,6 @@ const AuthProvider = ({ children }) => {
     const unSubscribe = onAuthStateChanged(auth, async (currentUser) => {
       if (currentUser?.email) {
         try {
-         
           const res = await fetch(
             `https://scholarship-server-tan.vercel.app/users/${currentUser.email}`
           );
@@ -58,11 +59,22 @@ const AuthProvider = ({ children }) => {
             displayName: currentUser.displayName,
             photoURL: currentUser.photoURL,
             uid: currentUser.uid,
-            role: dbUser.role || "user", 
+            role: dbUser.role || "user",
           });
+
+          // Request JWT token from backend by sending email
+          const jwtRes = await axios.post(
+            "https://scholarship-server-tan.vercel.app/jwt",
+            { email: currentUser.email }
+          );
+
+          if (jwtRes.status === 200 && jwtRes.data?.token) {
+            localStorage.setItem("bene_token", jwtRes.data.token);
+          }
         } catch (err) {
-          console.error("❌ Failed to fetch user or role from backend:", err);
-        
+          console.error("❌ Failed to fetch user or role or JWT:", err);
+
+          // Fallback user data without role or JWT
           setUser({
             email: currentUser.email,
             displayName: currentUser.displayName,
@@ -70,11 +82,13 @@ const AuthProvider = ({ children }) => {
             uid: currentUser.uid,
             role: "user",
           });
+          localStorage.removeItem("bene_token");
         } finally {
           setLoading(false);
         }
       } else {
         setUser(null);
+        localStorage.removeItem("bene_token"); 
         setLoading(false);
       }
     });
