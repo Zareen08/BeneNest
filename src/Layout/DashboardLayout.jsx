@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { Outlet, NavLink } from 'react-router';
+import { FaChartBar } from "react-icons/fa";
 import {
   FaUser,
   FaClipboardList,
@@ -45,7 +46,8 @@ const DashboardLayout = () => {
     { to: '/dashboard/manage-scholarships', label: 'Manage Scholarship', icon: <FaClipboardList /> },
     { to: '/dashboard/manage-applied-application', label: 'Manage Applied Application', icon: <FaClipboardList /> },
     { to: '/dashboard/manage-users', label: 'Manage Users', icon: <FaUsers /> },
-    { to: '/dashboard/manage-review', label: 'Manage Review', icon: <FaStar /> }
+    { to: '/dashboard/manage-review', label: 'Manage Review', icon: <FaStar /> },
+    { to: '/dashboard/analytics', label: 'Analytics', icon: <FaChartBar /> }
   ];
 
  

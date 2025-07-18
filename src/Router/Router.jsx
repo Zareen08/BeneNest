@@ -23,6 +23,8 @@ import ManageScholarships from "../Pages/DashBoard/ManageScholarship";
 import ManageAppliedApplication from "../Pages/DashBoard/ManageAppliedApplication";
 import ManageUsers from "../Pages/DashBoard/ManageUsers";
 import ManageReview from "../Pages/DashBoard/ManageReview";
+import AnalyticsChart from "../Pages/DashBoard/AnalyticsChart";
+import UpdateScholarship from "../Pages/DashBoard/UpdateScholarship";
 
 const router = createBrowserRouter([
   {
@@ -74,6 +76,8 @@ const router = createBrowserRouter([
         path: "/terms",
         element: <Terms />,
       },
+      { path: "scholarships/update/:id",loader: ({ params }) => fetch(`http://localhost:4000/scholarships/${params.id}`)
+       ,element: <UpdateScholarship /> },
     ],
   },
 
@@ -97,6 +101,9 @@ const router = createBrowserRouter([
       { path: "manage-applied-application", element: <ManageAppliedApplication /> },
       { path: "manage-users", element: <ManageUsers /> },
       { path: "manage-review", element: <ManageReview /> },
+      { path: "analytics", element: <AnalyticsChart /> },
+      
+      
     ],
   },
 ]);
