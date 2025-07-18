@@ -16,7 +16,7 @@ const ManageUsers = () => {
   const fetchUsers = async () => {
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:4000/users");
+      const res = await fetch("https://scholarship-server-tan.vercel.app/users");
       const data = await res.json();
       setUsers(data);
     } catch (err) {
@@ -39,7 +39,7 @@ const ManageUsers = () => {
     )
   );
     try {
-      const res = await fetch(`http://localhost:4000/users/role/${userId}`, {
+      const res = await fetch(`https://scholarship-server-tan.vercel.app/users/role/${userId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ role: newRole }),
@@ -71,7 +71,7 @@ const ManageUsers = () => {
 
     if (confirm.isConfirmed) {
       try {
-        const res = await fetch(`http://localhost:4000/users/${userId}`, {
+        const res = await fetch(`https://scholarship-server-tan.vercel.app/users/${userId}`, {
           method: "DELETE",
         });
         if (res.ok) {

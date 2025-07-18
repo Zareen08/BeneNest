@@ -41,7 +41,7 @@ const AuthProvider = ({ children }) => {
       if (currentUser?.email) {
         try {
           
-          const res = await fetch(`http://localhost:4000/users/${currentUser.email}`);
+          const res = await fetch(`https://scholarship-server-tan.vercel.app/users/${currentUser.email}`);
           const dbUser = await res.json();
           setUser(dbUser); 
         } catch (err) {

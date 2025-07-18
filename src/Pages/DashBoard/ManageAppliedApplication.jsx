@@ -25,7 +25,7 @@ const ManageAppliedApplications = () => {
   const fetchApplications = async () => {
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:4000/applications");
+      const res = await fetch("https://scholarship-server-tan.vercel.app/applications");
       const data = await res.json();
       setApplications(data);
       setFilteredApplications(data);
@@ -81,7 +81,7 @@ const ManageAppliedApplications = () => {
     e.preventDefault();
     try {
       const res = await fetch(
-        `http://localhost:4000/applications/${selectedApp._id}/feedback`,
+        `https://scholarship-server-tan.vercel.app/applications/${selectedApp._id}/feedback`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -115,7 +115,7 @@ const ManageAppliedApplications = () => {
 
     if (confirm.isConfirmed) {
       try {
-        const res = await fetch(`http://localhost:4000/applications/${id}/cancel`, {
+        const res = await fetch(`https://scholarship-server-tan.vercel.app/applications/${id}/cancel`, {
           method: "PUT",
         });
         if (res.ok) {

@@ -16,7 +16,7 @@ const AnalyticsChart = () => {
   
   const fetchScholarshipStats = async () => {
     try {
-      const res = await fetch("http://localhost:4000/applications");
+      const res = await fetch("https://scholarship-server-tan.vercel.app/applications");
       const apps = await res.json();
 
      
@@ -39,7 +39,7 @@ const AnalyticsChart = () => {
   
   const fetchUserStats = async () => {
     try {
-      const res = await fetch("http://localhost:4000/users");
+      const res = await fetch("https://scholarship-server-tan.vercel.app/users");
       const users = await res.json();
 
       const counts = { user: 0, moderator: 0, admin: 0 };

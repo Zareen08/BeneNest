@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 
 const fetchCategories = async () => {
-  const res = await fetch('http://localhost:4000/categories');
+  const res = await fetch('https://scholarship-server-tan.vercel.app/categories');
   if (!res.ok) throw new Error('Failed to fetch');
   return res.json();
 };

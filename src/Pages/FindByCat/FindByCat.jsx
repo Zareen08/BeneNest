@@ -11,7 +11,7 @@ const FindByCat = () => {
     if (!scholarshipCategory) return;
 
     setLoading(true);
-    fetch(`http://localhost:4000/scholarships?scholarshipCategory=${encodeURIComponent(scholarshipCategory)}`)
+    fetch(`https://scholarship-server-tan.vercel.app/scholarships?scholarshipCategory=${encodeURIComponent(scholarshipCategory)}`)
       .then(res => res.json())
       .then(data => {
         

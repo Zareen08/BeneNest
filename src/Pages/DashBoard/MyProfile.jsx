@@ -14,7 +14,7 @@ const MyProfile = () => {
 
     const fetchProfile = async () => {
       try {
-        const res = await fetch(`http://localhost:4000/users/${user.email}`);
+        const res = await fetch(`https://scholarship-server-tan.vercel.app/users/${user.email}`);
         if (!res.ok) throw new Error('Failed to fetch');
         const data = await res.json();
         setProfile(data);
@@ -36,7 +36,7 @@ const MyProfile = () => {
   const handleUpdate = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`http://localhost:4000/users/${user.email}`, {
+      const res = await fetch(`https://scholarship-server-tan.vercel.app/users/${user.email}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),

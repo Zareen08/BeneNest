@@ -25,7 +25,7 @@ const UpdateScholarship = () => {
     const updatedData = Object.fromEntries(formData.entries());
     updatedData.applicationFees = Number(updatedData.applicationFees);
 
-    fetch(`http://localhost:4000/scholarships/${_id}`, {
+    fetch(`https://scholarship-server-tan.vercel.app/scholarships/${_id}`, {
       method: "PUT",
       headers: {
         "content-type": "application/json",

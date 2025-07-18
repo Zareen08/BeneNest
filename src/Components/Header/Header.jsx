@@ -24,7 +24,7 @@ const Header = () => {
   );
 
   return (
-    <div className="navbar bg-base-100 border-b border-[#254453] px-4 lg:px-10">
+    <div className="navbar sticky top-0 z-50 bg-base-100 border-b border-[#254453] px-4 lg:px-10">
      
       <div className="navbar-start">
         <div className="dropdown lg:hidden">

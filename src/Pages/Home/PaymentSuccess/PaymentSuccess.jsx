@@ -12,7 +12,7 @@ const PaymentSuccess = () => {
 
     const postApplication = async () => {
       try {
-        const res = await fetch('http://localhost:4000/applications', {
+        const res = await fetch('https://scholarship-server-tan.vercel.app/applications', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(savedData),
@@ -22,11 +22,11 @@ const PaymentSuccess = () => {
           Swal.fire('✅ Success', 'Your application has been submitted!', 'success');
           localStorage.removeItem('pendingApplication');
         } else {
-          Swal.fire('❌ Error', 'Failed to save application', 'error');
+          Swal.fire(' Error', 'Failed to save application', 'error');
         }
       } catch (err) {
         console.error(err);
-        Swal.fire('❌ Error', 'Failed to save application', 'error');
+        Swal.fire(' Error', 'Failed to save application', 'error');
       }
     };
 

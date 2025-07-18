@@ -15,7 +15,7 @@ const AddScholarship = () => {
     const scholarship = Object.fromEntries(formData.entries());
 
     try {
-      const response = await fetch('http://localhost:4000/scholarships', {
+      const response = await fetch('https://scholarship-server-tan.vercel.app/scholarships', {
         method: 'POST',
         headers: {
           'content-type': 'application/json',

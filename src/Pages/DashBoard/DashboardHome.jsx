@@ -10,7 +10,7 @@ const DashboardHome = () => {
     if (!user?.email) return;
 
     
-    fetch(`http://localhost:4000/applications?userEmail=${user.email}`)
+    fetch(`https://scholarship-server-tan.vercel.app/applications?userEmail=${user.email}`)
       .then(res => res.json())
       .then(data => {
         setApplicationCount(data.length);
@@ -18,7 +18,7 @@ const DashboardHome = () => {
       .catch(err => console.error(err));
 
     
-    fetch(`http://localhost:4000/reviews?userEmail=${user.email}`)
+    fetch(`https://scholarship-server-tan.vercel.app/reviews?userEmail=${user.email}`)
       .then(res => res.json())
       .then(data => {
         setReviewCount(data.length);

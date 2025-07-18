@@ -50,7 +50,7 @@ const Register = () => {
         createdAt: new Date(),
       };
 
-      fetch('http://localhost:4000/users', {
+      fetch('https://scholarship-server-tan.vercel.app/users', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newUser),

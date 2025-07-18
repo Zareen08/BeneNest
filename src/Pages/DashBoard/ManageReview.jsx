@@ -10,7 +10,7 @@ const ManageReviews = () => {
   useEffect(() => {
     const fetchReviews = async () => {
       try {
-        const res = await fetch("http://localhost:4000/reviews");
+        const res = await fetch("https://scholarship-server-tan.vercel.app/reviews");
         const data = await res.json();
         setReviews(data);
       } catch (err) {
@@ -34,7 +34,7 @@ const ManageReviews = () => {
 
     if (confirm.isConfirmed) {
       try {
-        const res = await fetch(`http://localhost:4000/reviews/${id}`, {
+        const res = await fetch(`https://scholarship-server-tan.vercel.app/reviews/${id}`, {
           method: "DELETE",
         });
         if (res.ok) {

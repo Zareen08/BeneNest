@@ -11,7 +11,7 @@ const ApplyScholarship = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:4000/scholarships/${id}`)
+    fetch(`https://scholarship-server-tan.vercel.app/scholarships/${id}`)
       .then(res => res.json())
       .then(data => {
         setScholarship(data);
@@ -52,7 +52,7 @@ const ApplyScholarship = () => {
       localStorage.setItem('pendingApplication', JSON.stringify(applicationData));
 
       
-      const res = await axios.post('http://localhost:4000/create-checkout-session', {
+      const res = await axios.post('https://scholarship-server-tan.vercel.app/create-checkout-session', {
         scholarshipId: scholarship._id,
         userId: user._id,
         userName: user.displayName,

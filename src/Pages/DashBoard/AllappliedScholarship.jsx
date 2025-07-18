@@ -14,7 +14,7 @@ const AllAppliedScholarship = () => {
   const fetchApplications = async () => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:4000/applications");
+      const res = await fetch("https://scholarship-server-tan.vercel.app/applications");
       const data = await res.json();
       setApplications(data);
     } catch (error) {
@@ -56,7 +56,7 @@ const AllAppliedScholarship = () => {
     });
     if (confirm.isConfirmed) {
       try {
-        const res = await fetch(`http://localhost:4000/applications/${id}/cancel`, {
+        const res = await fetch(`https://scholarship-server-tan.vercel.app/applications/${id}/cancel`, {
           method: "PUT",
         });
         if (res.ok) {
@@ -152,7 +152,7 @@ const AllAppliedScholarship = () => {
                   : "N/A"}
               </td>
               <td className="border border-gray-300 p-2 space-x-2 text-center">
-                {/* Actions: Details, Cancel */}
+                
                 <button
                   onClick={() =>
                     Swal.fire({

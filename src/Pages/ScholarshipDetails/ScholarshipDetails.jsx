@@ -20,7 +20,7 @@ const ScholarshipDetails = () => {
   useEffect(() => {
     const fetchDetails = async () => {
       try {
-        const res = await fetch(`http://localhost:4000/scholarships/${id}`);
+        const res = await fetch(`https://scholarship-server-tan.vercel.app/scholarships/${id}`);
         if (!res.ok) throw new Error("Failed to fetch scholarship");
         const data = await res.json();
         setScholarship(data);
@@ -33,7 +33,7 @@ const ScholarshipDetails = () => {
 
     const fetchReviews = async () => {
       try {
-        const res = await fetch(`http://localhost:4000/reviews/${id}`);
+        const res = await fetch(`https://scholarship-server-tan.vercel.app/reviews/${id}`);
         if (!res.ok) throw new Error("Failed to fetch reviews");
         const data = await res.json();
         setReviews(data);

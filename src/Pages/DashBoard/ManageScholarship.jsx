@@ -16,7 +16,7 @@ const ManageScholarships = () => {
   const fetchScholarships = async () => {
     try {
       setLoading(true);
-      const res = await fetch("http://localhost:4000/scholarships");
+      const res = await fetch("https://scholarship-server-tan.vercel.app/scholarships");
       const data = await res.json();
       setScholarships(data.data || []);
     } catch (err) {
@@ -39,7 +39,7 @@ const ManageScholarships = () => {
 
     if (confirm.isConfirmed) {
       try {
-        const res = await fetch(`http://localhost:4000/scholarships/${id}`, {
+        const res = await fetch(`https://scholarship-server-tan.vercel.app/scholarships/${id}`, {
           method: "DELETE",
         });
         if (res.ok) {

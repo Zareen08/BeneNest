@@ -25,7 +25,7 @@ const MyApplications = () => {
       setLoading(true);
       try {
         const res = await fetch(
-          `http://localhost:4000/applications?userEmail=${user.email}`
+          `https://scholarship-server-tan.vercel.app/applications?userEmail=${user.email}`
         );
         const data = await res.json();
         setApplications(data);
@@ -53,7 +53,7 @@ const MyApplications = () => {
     if (confirm.isConfirmed) {
       try {
         const res = await fetch(
-          `http://localhost:4000/applications/${applicationId}/cancel`,
+          `https://scholarship-server-tan.vercel.app/applications/${applicationId}/cancel`,
           { method: 'PUT' }
         );
         if (res.ok) {
@@ -111,7 +111,7 @@ const MyApplications = () => {
     };
 
     try {
-      const res = await fetch('http://localhost:4000/reviews', {
+      const res = await fetch('https://scholarship-server-tan.vercel.app/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(reviewPayload),

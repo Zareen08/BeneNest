@@ -14,7 +14,7 @@ const MyReviews = () => {
     if (!user?.email) return;
 
     setLoading(true);
-    fetch(`http://localhost:4000/reviews?userEmail=${user.email}`)
+    fetch(`https://scholarship-server-tan.vercel.app/reviews?userEmail=${user.email}`)
       .then(res => res.json())
       .then(data => {
         setReviews(data);
@@ -30,7 +30,7 @@ const MyReviews = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this review?')) return;
     try {
-      const res = await fetch(`http://localhost:4000/reviews/${id}`, {
+      const res = await fetch(`https://scholarship-server-tan.vercel.app/reviews/${id}`, {
         method: 'DELETE',
       });
       if (res.ok) {
@@ -58,7 +58,7 @@ const MyReviews = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`http://localhost:4000/reviews/${editReview._id}`, {
+      const res = await fetch(`https://scholarship-server-tan.vercel.app/reviews/${editReview._id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
