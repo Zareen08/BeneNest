@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { FaArrowRight, FaMapMarkerAlt, FaCalendarAlt } from 'react-icons/fa';
+import Loader from '../../Components/Loader/Loader';
 
 const fetchScholarships = async ({ page, limit }) => {
   const res = await fetch(`https://scholarship-server-tan.vercel.app/scholarships?page=${page}&limit=${limit}`);
@@ -19,7 +20,7 @@ const AllScholarships = () => {
     keepPreviousData: true,
   });
 
-  if (isLoading) return <p className="text-center py-10">Loading scholarships...</p>;
+  if (isLoading) return <Loader></Loader>;
   if (isError) return <p className="text-center text-red-500 py-10">Failed to load scholarships</p>;
 
   return (

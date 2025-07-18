@@ -29,14 +29,18 @@ import Contact from "../Pages/Contact/Contact";
 import Message from "../Pages/DashBoard/Message";
 import About from "../Pages/About/About";
 import Privacy from "../Pages/Privacy/Privacy";
+import Error from "../Components/Error/Error";
+import Loader from "../Components/Loader/Loader";
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: MainLayout,
+    errorElement: <Error></Error>,
     children: [
       {
         index: true,
+        hydrateFallbackElement:<Loader></Loader>,
         loader: homeLoader,
         Component: Home,
       },
@@ -92,14 +96,17 @@ const router = createBrowserRouter([
         path: "/about",
         element: <About />,
       },
-      { path: "scholarships/update/:id",loader: ({ params }) => fetch(`https://scholarship-server-tan.vercel.app/scholarships/${params.id}`)
-       ,element: <UpdateScholarship /> },
+      { path: "scholarships/update/:id",
+        hydrateFallbackElement:<Loader></Loader>,
+        loader: ({ params }) => fetch(`https://scholarship-server-tan.vercel.app/scholarships/${params.id}`),
+        element: <UpdateScholarship /> },
     ],
   },
 
   
   {
     path: "/dashboard",
+    hydrateFallbackElement:<Loader></Loader>,
     element: (
       <PrivateRoute>
         <DashboardLayout />

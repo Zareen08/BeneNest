@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../../Provider/AuthContext';
 import { toast } from 'react-toastify';
+import Loader from '../../Components/Loader/Loader';
 
 const MyProfile = () => {
   const { user } = useContext(AuthContext);
@@ -56,7 +57,7 @@ const MyProfile = () => {
     }
   };
 
-  if (loading) return <p className="text-center py-10">Loading profile...</p>;
+  if (loading) return <Loader></Loader>;
   if (!profile) return <p className="text-center py-10 text-red-600">Profile not found.</p>;
 
   return (

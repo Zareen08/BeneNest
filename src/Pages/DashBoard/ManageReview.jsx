@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
+import Loader from "../../Components/Loader/Loader";
 
 const ManageReviews = () => {
   const [reviews, setReviews] = useState([]);
@@ -50,7 +51,7 @@ const ManageReviews = () => {
   };
 
   if (loading)
-    return <p className="text-center p-6">Loading reviews...</p>;
+    return <Loader></Loader>;
 
   if (reviews.length === 0)
     return <p className="text-center p-6 text-gray-500">No reviews found.</p>;

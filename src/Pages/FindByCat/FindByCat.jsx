@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router'; 
 import { FaInfoCircle } from 'react-icons/fa';
+import Loader from '../../Components/Loader/Loader';
 
 const FindByCat = () => {
   const { scholarshipCategory } = useParams();
@@ -24,7 +25,7 @@ const FindByCat = () => {
       });
   }, [scholarshipCategory]);
 
-  if (loading) return <p className="text-center py-12">Loading scholarships...</p>;
+  if (loading) return <Loader></Loader>;
   if (!scholarships || scholarships.length === 0)
     return <p className="text-center py-12">No scholarships found for {scholarshipCategory}.</p>;
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import Loader from "../../Components/Loader/Loader";
 
 const AllReviews = () => {
   const [reviews, setReviews] = useState([]);
@@ -20,7 +21,7 @@ const AllReviews = () => {
   }, []);
 
   if (loading)
-    return <p className="text-center p-6">Loading reviews...</p>;
+    return <Loader></Loader>;
 
   if (!reviews.length)
     return (

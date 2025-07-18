@@ -3,6 +3,7 @@ import Swal from "sweetalert2";
 import { toast } from "react-toastify";
 import { Link } from "react-router"; 
 import { AuthContext } from "../../Provider/AuthContext";
+import Loader from "../../Components/Loader/Loader";
 
 const ManageScholarships = () => {
   const { user } = useContext(AuthContext);
@@ -54,7 +55,7 @@ const ManageScholarships = () => {
     }
   };
 
-  if (loading) return <p className="text-center py-10">Loading scholarships...</p>;
+  if (loading) return <Loader></Loader>;
 
   return (
     <div className="max-w-7xl mx-auto p-6 bg-white rounded shadow mt-8">

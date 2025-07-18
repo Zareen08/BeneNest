@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext } from "react";
 import { AuthContext } from "../../Provider/AuthContext";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
+import Loader from "../../Components/Loader/Loader";
 
 const ManageUsers = () => {
   const { user } = useContext(AuthContext);
@@ -87,7 +88,7 @@ const ManageUsers = () => {
   };
 
   if (loading)
-    return <p className="text-center py-10">Loading users...</p>;
+    return <Loader></Loader>;
 
   return (
     <div className="max-w-7xl mx-auto p-6 bg-white rounded shadow mt-8">

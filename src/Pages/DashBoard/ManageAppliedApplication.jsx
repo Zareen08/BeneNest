@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Modal from "react-modal";
 import { toast } from "react-toastify";
+import Loader from "../../Components/Loader/Loader";
 
 Modal.setAppElement("#root");
 
@@ -134,7 +135,7 @@ const ManageAppliedApplications = () => {
     }
   };
 
-  if (loading) return <p className="p-6">Loading applications...</p>;
+  if (loading) return <Loader></Loader>;
 
   return (
     <div className="max-w-7xl mx-auto p-6 bg-white rounded shadow mt-8">

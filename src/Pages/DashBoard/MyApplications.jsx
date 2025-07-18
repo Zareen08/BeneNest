@@ -3,6 +3,7 @@ import Swal from 'sweetalert2';
 import { AuthContext } from '../../Provider/AuthContext';
 import Modal from 'react-modal';
 import { Link } from 'react-router'; 
+import Loader from '../../Components/Loader/Loader';
 Modal.setAppElement('#root');
 
 const MyApplications = () => {
@@ -127,7 +128,7 @@ const MyApplications = () => {
     }
   };
 
-  if (loading) return <p className="p-4">Loading your applications...</p>;
+  if (loading) return <Loader></Loader>;
   if (applications.length === 0)
     return <p className="p-4">You have not applied for any scholarships yet.</p>;
 

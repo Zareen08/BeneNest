@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { FaMapMarkerAlt, FaStar, FaCalendarAlt, FaArrowRight } from 'react-icons/fa';
 import { FiAward } from 'react-icons/fi';
+import Loader from '../../Components/Loader/Loader';
 
 const fetchTopScholarships = async () => {
   const res = await fetch('https://scholarship-server-tan.vercel.app/top-scholarships');
@@ -16,12 +17,7 @@ const TopScholarships = () => {
     queryFn: fetchTopScholarships,
   });
 
-  if (isLoading) return (
-    <div className="text-center py-16">
-      <div className="loading loading-spinner loading-lg text-teal-600"></div>
-      <p className="mt-4 text-gray-600">Loading scholarships...</p>
-    </div>
-  );
+  if (isLoading) return <Loader></Loader>;
 
   if (isError) return (
     <div className="text-center py-16">
@@ -44,7 +40,7 @@ const TopScholarships = () => {
             <FiAward className="text-teal-600 text-2xl" />
             <span className="text-sm font-semibold text-teal-600 tracking-wider">PREMIUM OPPORTUNITIES</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-3">Featured Scholarships</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-3">Top Scholarships</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Discover our curated selection of top-rated scholarship programs
           </p>
